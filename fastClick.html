@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        width: 500px;
+        height: 250px;
+        border: 0.4rem solid black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 50px;
+        border-radius: 1em;
+        background-color: red; 
+        background-image: linear-gradient(red, yellow);
+    }
+    body{
+        display: grid;
+        justify-content: center;
+        background-color: rgb(60, 16, 105);
+        width: 100vw;
+        height: 50vh;
+    }
+    .output{
+        font-size: 100px;
+        width: 500px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .wrap{
+        display: flex;
+        align-items: flex-end;
+        flex-direction: column;
+    }
+</style>
+<body>
+    <div class="wrap">
+        <div class="container">
+            <p>Click to start game</p>
+        </div>
+        <div class="output">
+            <p>Have fun</p>
+        </div>
+    </div>
+    
+    <script>
+        const btn=document.querySelector(".container");
+        const output=document.querySelector(".output");
+        let game=false;
+        let result=0;
+        const wrapper=()=>{
+            if(!game){
+                game=true;
+                const x=setInterval(()=>{    
+                    clearInterval(x);
+                    btn.removeEventListener("click",wrapper);
+                    output.textContent=`Your final score: ${result}`;
+                },5000);
+                
+            }   
+            result++;
+            output.textContent=`${result}`;
+        }
+        btn.addEventListener("click",wrapper);
+    </script>
+</body>
+</html>
